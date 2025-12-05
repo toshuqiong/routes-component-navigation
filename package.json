@@ -1,0 +1,52 @@
+{
+  "name": "routes-component-navigation",
+  "displayName": "Routes Component Navigation",
+  "version": "1.0.0",
+  "description": "支持在 routes.ts 中点击 component 字段跳转到对应的组件文件",
+  "categories": [
+    "Other"
+  ],
+  "homepage": "https://github.com/toshuqiong/routes-component-navigation#readme",
+  "bugs": {
+    "url": "https://github.com/toshuqiong/routes-component-navigation/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/toshuqiong/routes-component-navigation.git"
+  },
+  "license": "MIT",
+  "publisher": "toshuqiong",
+  "main": "./out/extension.js",
+  "scripts": {
+    "compile": "tsc -p ./",
+    "package": "vsce package",
+    "publish": "vsce publish",
+    "vscode:prepublish": "npm run compile",
+    "watch": "tsc -watch -p ./"
+  },
+  "contributes": {
+    "configuration": {
+      "title": "Routes Component Navigation",
+      "properties": {
+        "routesComponentNavigation.enableCodeLens": {
+          "type": "boolean",
+          "default": true,
+          "description": "启用 CodeLens 功能，在 component 字段上方显示可点击链接"
+        }
+      }
+    }
+  },
+  "activationEvents": [
+    "onLanguage:typescript",
+    "onLanguage:javascript",
+    "onStartupFinished"
+  ],
+  "devDependencies": {
+    "@types/node": "16.x",
+    "@types/vscode": "^1.74.0",
+    "typescript": "^4.9.4"
+  },
+  "engines": {
+    "vscode": "^1.74.0"
+  }
+}
